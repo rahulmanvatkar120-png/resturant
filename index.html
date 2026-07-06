@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGM Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #0f0f0f;
+            --smoke: #1a1a1a;
+            --ember: #c75b2a;
+            --ember-light: #e8703a;
+            --amber: #f4a261;
+            --cream: #f5f0e8;
+            --light-gray: #e8e4dc;
+            --white: #ffffff;
+            --success: #4caf50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--charcoal);
+            color: var(--light-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--ember);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--ember-light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ember);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.35);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15,15,15,0.3) 0%, rgba(15,15,15,0.8) 70%, var(--charcoal) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+            animation: fadeUp 1s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(199, 91, 42, 0.2);
+            border: 1px solid rgba(199, 91, 42, 0.4);
+            color: var(--ember-light);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            line-height: 0.95;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--amber);
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .stars {
+            color: var(--amber);
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+        }
+
+        .rating-info {
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .rating-score {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .rating-count {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .price-range {
+            color: var(--ember-light);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ember), var(--ember-light));
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(199, 91, 42, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(199, 91, 42, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: rgba(255,255,255,0.5);
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-7px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: rgba(255,255,255,0.5);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ember), var(--amber));
+            margin: 1rem auto;
+            border-radius: 3px;
+        }
+
+        /* Info Bar */
+        .info-strip {
+            background: linear-gradient(90deg, var(--smoke), #222);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 0.4rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .status-open {
+            color: var(--success);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            background: var(--smoke);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s, filter 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.7);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: var(--white);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .gallery-overlay p {
+            color: var(--amber);
+            font-size: 0.85rem;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        /* Menu Preview */
+        .menu-section {
+            background: var(--charcoal);
+        }
+
+        .menu-image-wrap img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: block;
+        }
+
+        .menu-image-note {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: 0.6rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: linear-gradient(145deg, #1c1c1c, #151515);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(199, 91, 42, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .menu-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-icon {
+            font-size: 2.5rem;
+        }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .menu-card ul {
+            list-style: none;
+        }
+
+        .menu-card li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card li:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-name {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+        }
+
+        .menu-item-price {
+            color: var(--amber);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .popular-tag {
+            background: rgba(199, 91, 42, 0.2);
+            color: var(--ember-light);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 0.5rem;
+        }
+
+        /* Services */
+        .services {
+            background: linear-gradient(180deg, var(--smoke), var(--charcoal));
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #1c1c1c, #151515);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: rgba(199, 91, 42, 0.3);
+        }
+
+        .service-icon-wrap {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(199, 91, 42, 0.2), rgba(232, 112, 58, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            border: 1px solid rgba(199, 91, 42, 0.2);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Location & Hours */
+        .location-section {
+            background: var(--smoke);
+            padding: 0;
+        }
+
+        .location-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .map-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(0.3) invert(0.9) contrast(1.1);
+        }
+
+        .info-panel {
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-panel h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-panel .divider {
+            margin: 1rem 0 2rem;
+        }
+
+        .details-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .details-list li {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .details-list li:last-child {
+            border-bottom: none;
+        }
+
+        .detail-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: rgba(199, 91, 42, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(199, 91, 42, 0.2);
+        }
+
+        .detail-content h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .detail-content p, .detail-content a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            line-height: 1.5;
+        }
+
+        .detail-content a:hover {
+            color: var(--ember-light);
+        }
+
+        /* Hours Table */
+        .hours-table {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .hours-table tr {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .hours-table td {
+            font-size: 0.9rem;
+        }
+
+        .hours-table td:first-child {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .hours-table td:last-child {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .hours-closed {
+            color: #e74c3c !important;
+        }
+
+        .phone-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--ember), var(--ember-light));
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            margin-top: 1rem;
+            box-shadow: 0 10px 30px rgba(199, 91, 42, 0.3);
+        }
+
+        .phone-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(199, 91, 42, 0.4);
+        }
+
+        /* Reviews */
+        .reviews {
+            background: var(--charcoal);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: linear-gradient(145deg, #1c1c1c, #151515);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .review-stars {
+            color: var(--amber);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: var(--ember-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .review-source {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--ember);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--ember-light);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero {
+                min-height: 80vh;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-item.wide, .gallery-item.tall {
+                grid-column: span 1;
+                grid-row: span 1;
+                aspect-ratio: 1;
+            }
+            .location-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .map-container {
+                min-height: 300px;
+                order: 2;
+            }
+            .info-panel {
+                padding: 3rem 2rem;
+                order: 1;
+            }
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">RGM <span>Restaurant</span></a>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🍽️ Authentic Flavors — India</div>
+            <h1>RGM Restaurant</h1>
+            <p class="hero-subtitle">India Location</p>
+            
+            <div class="hero-rating">
+                <span class="stars">★★★★☆</span>
+                <div class="rating-info">
+                    <div class="rating-score">4.2 <span style="font-weight:400; opacity:0.7;">/ 5</span></div>
+                    <div class="rating-count">1,308 reviews · ₹200–₹800 per person</div>
+                </div>
+            </div>
+            
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 2rem; font-size: 0.95rem;">Reported by 119 locals</p>
+
+            <div class="hero-cta">
+                <a href="tel:+919168591909" class="btn btn-primary">
+                    📞 Call to Order
+                </a>
+                <a href="#location" class="btn btn-secondary">
+                    📍 Get Directions
+                </a>
+            </div>
+        </div>
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <div class="info-strip">
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-icon">🕒</span>
+                <div class="info-label">Today's Hours</div>
+                <div class="info-value status-open">
+                    <span class="status-dot"></span>
+                    Open Now · Closes 8 PM
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📍</span>
+                <div class="info-label">Address</div>
+                <div class="info-value">RGM Restaurant, Wakad, Pune</div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🍖</span>
+                <div class="info-label">Style</div>
+                <div class="info-value">Post Oak Smoked</div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">💰</span>
+                <div class="info-label">All-You-Can-Eat</div>
+                <div class="info-value">₹199 Special</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Smokehouse Favorites</h2>
+                <div class="divider"></div>
+                <p>Pit-smoked meats with post oak, served with legendary sides and desserts</p>
+            </div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1529193591184-b1d58069eadd?w=800&q=80" alt="Brisket">
+                <div class="gallery-overlay">
+                    <h4>Beef Brisket</h4>
+                    <p>Lean & Tender</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Ribs">
+                <div class="gallery-overlay">
+                    <h4>Pork Ribs</h4>
+                    <p>Fall Off the Bone</p>
+                </div>
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Dino Rib">
+                <div class="gallery-overlay">
+                    <h4>Dino Rib</h4>
+                    <p>Massive Beef Rib</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1625938145744-e38051539994?w=600&q=80" alt="Sausage">
+                <div class="gallery-overlay">
+                    <h4>Jalapeño Sausage</h4>
+                    <p>Smoked & Snappy</p>
+                </div>
+            </div>
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80" alt="Sides">
+                <div class="gallery-overlay">
+                    <h4>Sides & Fixins</h4>
+                    <p>Mac, Beans, Potato Salad</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://mcp-tools-z-image-turbo.hf.space/--replicas/hqjpg/gradio_api/file=/tmp/gradio/b73ba052db5cf27fc3fcbde3c0650cc7773b240a283a4b7791d2494d01d8a5c8/image.webp" alt="Banana Pudding">
+                <div class="gallery-overlay">
+                    <h4>Banana Pudding</h4>
+                    <p>Homemade Dessert</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer Favorites</h2>
+                <div class="divider"></div>
+                <p>What regulars keep coming back for at our Wakad, Pune location</p>
+            </div>
+            <div style="display:flex; gap:2rem; align-items:flex-start; margin-bottom:1.5rem; flex-wrap:wrap;">
+                <div class="menu-image-wrap" style="flex:1 1 320px; max-width:480px;">
+                    <img src="images/natkhat_menu.jpg" alt="Natkhat Menu">
+                    <div class="menu-image-note">Menu image: place your file in <strong>images/</strong> with filename <strong>natkhat_menu.jpg</strong></div>
+                </div>
+                <div style="flex:2 1 420px; min-width:260px;">
+                    <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <span class="menu-icon">🍖</span>
+                        <h3>Plate Specials</h3>
+                    </div>
+                    <ul>
+                        <li>
+                            <span class="menu-item-name">2 Meat Plate — Brisket & Sausage <span class="popular-tag">Popular</span></span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">2 Meat Plate — Brisket & Ribs</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Brisket & Turkey Plate</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">3 Meat Plate</span>
+                            <span class="menu-item-price">₹199</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <span class="menu-icon">🥪</span>
+                        <h3>Sandwiches & More</h3>
+                    </div>
+                    <ul>
+                        <li>
+                            <span class="menu-item-name">Beef Brisket Sandwich</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Loaded Baked Potato w/ Brisket <span class="popular-tag">Popular</span></span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">1/2 lb Brisket</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Dino Rib on Baked Potato</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <span class="menu-icon">🍽️</span>
+                        <h3>Sides & Desserts</h3>
+                    </div>
+                    <ul>
+                        <li>
+                            <span class="menu-item-name">Sweet Potato Casserole</span>
+                            <span class="popular-tag">Popular</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Baked Potato Salad</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Creamed Corn</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Banana Pudding</span>
+                            <span class="popular-tag">Must-Try</span>
+                        </li>
+                        <li>
+                            <span class="menu-item-name">Peach Cobbler</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>How We Serve You</h2>
+                <div class="divider"></div>
+                <p>Dine in, take it to go, or get it delivered — your BBQ, your way</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-wrap">🍽️</div>
+                    <h3>Dine-In</h3>
+                    <p>Enjoy our warm, mom-and-pop atmosphere with sit-down service. Picnic table seating, clean renovated space, and that unmistakable post-oak smoke smell when you walk in.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-wrap">🥡</div>
+                    <h3>Takeout</h3>
+                    <p>Call ahead and grab your BBQ to go. Perfect for office lunches, family dinners, or stocking up on brisket and sausage for the week.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-wrap">🚚</div>
+                    <h3>Delivery</h3>
+                    <p>Get Texas-style barbecue delivered straight to your door. Same smoky flavor, zero hassle. Available through major delivery apps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section" id="location">
+        <div class="location-wrapper">
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps?q=Wakad,+Pune,+India&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div class="info-panel">
+                <h2>Visit or Call</h2>
+                <div class="divider"></div>
+                <ul class="details-list">
+                    <li>
+                        <span class="detail-icon">📍</span>
+                        <div class="detail-content">
+                            <h4>Address</h4>
+                            <p>Wakad<br>Pune, Maharashtra<br>India</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="detail-icon">📞</span>
+                        <div class="detail-content">
+                            <h4>Phone</h4>
+                            <a href="tel:+919168591909">+91 9168591909</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="detail-icon">🕒</span>
+                        <div class="detail-content">
+                            <h4>Hours</h4>
+                            <table class="hours-table">
+                                <tr><td>Monday</td><td class="hours-closed">Closed</td></tr>
+                                <tr><td>Tuesday – Thursday</td><td>11:00 AM – 8:00 PM</td></tr>
+                                <tr><td>Friday – Saturday</td><td>11:00 AM – 9:00 PM</td></tr>
+                                <tr><td>Sunday</td><td>11:00 AM – 6:00 PM</td></tr>
+                            </table>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="detail-icon">🍖</span>
+                        <div class="detail-content">
+                            <h4>Features</h4>
+                            <p>All-You-Can-Eat $27.99 · Outdoor Seating · Bar & Live Music · Catering Available</p>
+                        </div>
+                    </li>
+                </ul>
+                <button class="phone-btn" onclick="window.location.href='tel:+919168591909'">
+                    📞 Call +91 9168591909
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="container">
+                <div class="section-header">
+                <h2>What People Are Saying</h2>
+                <div class="divider"></div>
+                <p>Real reviews from food lovers across Pune</p>
+            </div>
+                <div class="review-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The lean brisket is chefs kiss for me! 9/10 times it's going to hit. The jalapeño sausage had a nice snap and was smoked perfectly. Mac was nice and creamy too."</p>
+                    <p class="review-author">Elizabeth A.</p>
+                    <p class="review-source">Yelp Review</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"THE best BBQ around. Brisket is always tender, ribs fall off the bone, sausage is juicy and spiced just right. Must try the baked potato salad and sweet potato casserole."</p>
+                    <p class="review-author">Local Regular</p>
+                    <p class="review-source">BusinessYab Review</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★☆</div>
+                    <p class="review-text">"The atmosphere is casual and welcoming, with outdoor seating and a bar serving craft beer. Staff is friendly and attentive, making sure every customer feels at home."</p>
+                    <p class="review-author">Exploring BBQ</p>
+                    <p class="review-source">Editorial Review</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">RGM <span>Restaurant</span></div>
+        <div class="footer-links">
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#location">Location</a>
+            <a href="tel:+919168591909">Call Us</a>
+        </div>
+        <p>RGM Restaurant, Wakad, Pune, India</p>
+        <p style="margin-top: 0.5rem;">Not the official restaurant website. Built from public business information.</p>
+        <p style="margin-top: 0.3rem; font-size: 0.75rem; opacity: 0.5;">© 2026 RGM Restaurant</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15, 15, 15, 0.98)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.background = 'rgba(15, 15, 15, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
